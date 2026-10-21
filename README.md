@@ -78,3 +78,13 @@ Estado somente em memória: navegar ou selecionar não apaga os dados; recarrega
 Verificações automatizadas: 19 testes, typecheck, lint e build aprovados. Novos testes cobrem precisão, ordem e desempate, diferencial compatível, faixa de entrada e autoria. TT Firs Neue permanece pendente de licença/asset; Fustat local efetivamente utilizada. Sem backend, autenticação ou telemetria real.
 
 Inspeção desta auditoria: 1366 × 768 e 1920 × 1080, visão geral com/sem seleção, ficha sem seleção, estado vazio próprio do Histórico, pausa, validação de 99 °C rejeitada e aferição 37,8 °C com local personalizado salva, diferenciais coerentes, retorno da manta acima do header (topo ~102 px versus header 72 px), filtros por origem/período. Sem redesenho mobile ou ensaio clínico. Rotas por hash dispensam rewrite na Vercel. Os documentos locais históricos em docs/ ficam preservados e fora do commit/publicação.
+
+## Publicação verificada — 21/10/2026
+
+- GitHub privado: https://github.com/marcocaparra/thermalpet, branch main, proprietário marcocaparra (Marco Caparra).
+- Vercel: thermalpet, escopo marcocaparras-projects, Node 24.x, Vite, raiz do repositório, build npm run build, saída dist. Integração GitHub conectada para deploys automáticos.
+- Produção: https://thermalpet.vercel.app, alias confirmado pela Vercel. Primeiro deployment Ready: dpl_5MDwvRYP3PitLmYGYv1mrsUDTF7i, a partir de e7cc686f68ef3b840a6ec33ffac416134c92ca4a.
+- HTTP 200 público para HTML, foto Sol, banner, símbolo, CSS e módulos JS. Ficha acessada diretamente por #pacientes/sol, sem selecionar; navegação para Pacientes, seleção, monitoramento e pausa funcionaram na produção. Orientação adicional salva sem substituir a inicial, com toast e autor Dr. Bretas. Console da ficha de produção sem erros/avisos.
+- Navegador inspecionado em 1366×768 e 1920×1080. Houve timeouts intermitentes na automação do navegador; não equivalem a teste concluído. Demais invariantes (múltiplas orientações, reset, pausa, aba oculta e limites) cobertos pelos 19 testes. Leitor de tela e Lighthouse formais não executados.
+
+O pitch histórico menciona Luna; a demonstração atual usa Sol, conforme pedido vigente. Os documentos de origem não foram alterados.

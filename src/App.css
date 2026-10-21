@@ -2043,4 +2043,3 @@ summary:focus-visible, dialog .icon-button:focus-visible { outline: 2px solid #a
 .local-clock > svg { grid-row: 1 / 3; align-self: center; }
 .local-clock > .clock-label { grid-column: 2; }
 .local-clock > .clock-value { grid-column: 2; font-size: 12px; }
-
