@@ -165,7 +165,6 @@ function Shell() {
         <div className="content">
           <div key={page} className="page-view">
             {views[page] || views["visao-geral"]}
-            {page !== "monitoramento" && <p className="simulation-footnote">Demonstração • dados simulados</p>}
           </div>
         </div>
       </main>

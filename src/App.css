@@ -1730,7 +1730,7 @@ textarea {
 .selected-dashboard-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 275px;
-  gap: 28px;
+  gap: 16px;
 }
 .selected-dashboard-grid .body-card {
   border: 0;
@@ -1806,7 +1806,7 @@ textarea {
   }
   .selected-dashboard-grid {
     grid-template-columns: minmax(0, 1fr) 245px;
-    gap: 20px;
+    gap: 16px;
   }
   .selected-dashboard-grid .body-card {
     padding-left: 20px;
@@ -2017,7 +2017,7 @@ summary:focus-visible, dialog .icon-button:focus-visible { outline: 2px solid #a
 .event-icon.simulacao { background: #f0f3f5; color: #526574; }
 .event-icon.cenario { background: #f6f0e9; color: #705e48; }
 .context-empty { max-width: 720px; margin: 48px auto; padding: 36px; }
-.context-empty h1 { font-size: 24px; max-width: 560px; margin-inline: auto; }
+.context-empty h1 { font-size: 24px; max-width: 650px; margin-inline: 0; }
 .search-field { max-width: 280px; }
 .patient-info-grid { margin-top: 20px; gap: 28px; }
 .patient-detail-header { padding-bottom: 18px; }
@@ -2035,11 +2035,23 @@ summary:focus-visible, dialog .icon-button:focus-visible { outline: 2px solid #a
 .guidance-archive { margin-top: 16px; }
 .guidance-archive summary { cursor: pointer; color: #95440f; border-radius: 8px; }
 .simulation-footnote { color: #686e74; font-size: 12px; padding: 8px 4px; }
-.local-clock { flex-wrap: wrap; justify-content: flex-end; column-gap: 6px; row-gap: 0; max-width: 265px; font-size: 12px; }
-.local-clock > span { font-size: 11px; width: 100%; text-align: right; }
 @media (prefers-reduced-motion: reduce) { .primary { transition: none; } }
 
-.local-clock { display: grid; grid-template-columns: 16px auto; gap: 0 8px; }
-.local-clock > svg { grid-row: 1 / 3; align-self: center; }
-.local-clock > .clock-label { grid-column: 2; }
-.local-clock > .clock-value { grid-column: 2; font-size: 12px; }
+.local-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.local-clock > svg { flex-shrink: 0; color: #717780; }
+.local-clock .clock-divider { height: 16px; border-left: 1px solid #e3e6e9; }
+.local-clock .clock-time { color: #343b42; font-weight: 600; }
+.local-clock .clock-zone { font-size: 11px; color: #747980; }
+.collapsed .sidebar-header { height: auto; gap: 16px; }
+.collapsed nav { margin-top: 16px; }

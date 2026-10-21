@@ -98,18 +98,18 @@ export function PatientTable({ selectable = false }: { selectable?: boolean }) {
                 </td>
                 <td className="action-cell">
                   <div className="row-actions">
-                    <button
-                      className="secondary"
-                      onClick={() => go("pacientes/sol")}
-                    >
-                      Ver ficha
-                    </button>
                     {state.selectedPatientId && selectable && (
                       <span className="selection-badge">
                         <Check size={13} />
                         Selecionada
                       </span>
                     )}
+                    <button
+                      className="secondary"
+                      onClick={() => go("pacientes/sol")}
+                    >
+                      Ver ficha
+                    </button>
                     <button
                       className={
                         state.selectedPatientId && selectable
