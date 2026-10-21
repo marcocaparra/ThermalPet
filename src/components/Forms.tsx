@@ -14,6 +14,7 @@ import {
   instrumentOptions,
   siteOptions,
   validateMethod,
+  toDateTimeLocalInput,
   type NoteCategory,
 } from "../domain";
 import { Select } from "./Select";
@@ -137,10 +138,7 @@ export function Controls() {
   );
 }
 function localInputTime(ms: number) {
-  const d = new Date(ms);
-  return new Date(ms - d.getTimezoneOffset() * 60000)
-    .toISOString()
-    .slice(0, 19);
+  return toDateTimeLocalInput(ms);
 }
 export function RecordForm({
   kind,

@@ -37,7 +37,7 @@ export function History() {
         {state.guidances.length > 3 && (
           <details className="guidance-archive">
             <summary>Consultar todas as {state.guidances.length} orientações</summary>
-            <GuidanceList />
+            <GuidanceList start={3} />
           </details>
         )}
       </Panel>

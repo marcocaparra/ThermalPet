@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   initialState,
   parseBody,
@@ -9,6 +9,10 @@ import {
   validateMethod,
   newestFirst,
   displayedDifference,
+  persistState,
+  restoreState,
+  clearPersistedState,
+  getGuidanceWindow,
 } from "./domain";
 import { attachClock } from "./clock";
 const now = new Date("2026-10-20T19:00:00-03:00").getTime();
@@ -16,6 +20,57 @@ function advance(state: ReturnType<typeof initialState>, ticks: number) {
   for (let i = 0; i < ticks; i++) state = reducer(state, { type: "tick" });
   return state;
 }
+const storage = new Map<string, string>();
+Object.defineProperty(globalThis, "localStorage", {
+  configurable: true,
+  value: {
+    getItem: (key: string) => storage.get(key) ?? null,
+    setItem: (key: string, value: string) => {
+      storage.set(key, value);
+    },
+    removeItem: (key: string) => {
+      storage.delete(key);
+    },
+    clear: () => {
+      storage.clear();
+    },
+  },
+});
+
+describe("persistência local e integridade", () => {
+  beforeEach(() => localStorage.clear());
+
+  it("salva e restaura a sessão sem duplicar registros, mantendo a sequência de sensores", () => {
+    let state = reducer(initialState(now), { type: "select", patientId: "PAC-001" });
+    state = reducer(state, { type: "guidance", text: "Orientação persistida" });
+    state = reducer(state, { type: "body", reading: { time: now + 30000, value: 38.1, author: patient.responsible, instrument: "Termômetro digital", site: "Retal" } });
+    persistState(state);
+
+    const restored = restoreState();
+    expect(restored).toEqual(state);
+    expect(restored.samples).toHaveLength(state.samples.length);
+    expect(restored.events).toHaveLength(state.events.length);
+    expect(new Set(restored.events.map((event) => event.id)).size).toBe(restored.events.length);
+  });
+
+  it("descarta armazenamento inválido e limpa a sessão persistida após reset", () => {
+    localStorage.setItem("thermalpet-demo-v1", "{broken");
+    expect(restoreState()).toEqual(initialState(Date.now()));
+
+    const state = reducer(initialState(now), { type: "select", patientId: "PAC-001" });
+    persistState(state);
+    clearPersistedState();
+    expect(restoreState()).toEqual(initialState(Date.now()));
+  });
+
+  it("mantém as orientações recentes e remove a duplicação do arquivo expandido", () => {
+    const state = reducer(reducer(reducer(initialState(now), { type: "guidance", text: "Primeira" }), { type: "guidance", text: "Segunda" }), { type: "guidance", text: "Terceira" });
+    expect(getGuidanceWindow(state.guidances, 3)).toHaveLength(3);
+    expect(getGuidanceWindow(state.guidances, 3, 3)).toHaveLength(1);
+    expect(new Set(state.guidances.map((g) => g.id)).size).toBe(state.guidances.length);
+  });
+});
+
 describe("sessão e cadências independentes", () => {
   it("inicia sem seleção, com Sol e três registros periódicos em t=0, 5 e 10 minutos", () => {
     const s = initialState(now);

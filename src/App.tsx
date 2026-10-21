@@ -27,13 +27,20 @@ const pages = [
   { id: "historico", label: "Histórico", icon: BookOpen },
   { id: "mantas", label: "Mantas", icon: Layers },
 ];
+const validRoutes = new Set([
+  "visao-geral",
+  "pacientes",
+  "monitoramento",
+  "historico",
+  "mantas",
+  "pacientes/sol",
+  "mantas/manta-001",
+]);
 function route() {
   const hash = location.hash.slice(1);
-  return hash === "sol"
-    ? "pacientes/sol"
-    : hash === "manta"
-      ? "mantas/manta-001"
-      : hash || "visao-geral";
+  if (hash === "sol") return "pacientes/sol";
+  if (hash === "manta") return "mantas/manta-001";
+  return validRoutes.has(hash) ? hash : "visao-geral";
 }
 function Shell() {
   const { state } = useSession();
@@ -42,6 +49,7 @@ function Shell() {
   const pageRef = useRef(page),
     positions = useRef<Record<string, number>>({});
   useEffect(() => {
+    window.history.scrollRestoration = "manual";
     const update = () => {
       positions.current[pageRef.current] = window.scrollY;
       const next = route();
@@ -49,7 +57,10 @@ function Shell() {
       setPage(next);
     };
     window.addEventListener("hashchange", update);
-    return () => window.removeEventListener("hashchange", update);
+    return () => {
+      window.removeEventListener("hashchange", update);
+      window.history.scrollRestoration = "auto";
+    };
   }, []);
   useEffect(() => {
     const frame = requestAnimationFrame(() =>
