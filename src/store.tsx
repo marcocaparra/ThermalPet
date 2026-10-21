@@ -1,6 +1,5 @@
 import { useEffect, useReducer, type ReactNode } from "react";
 import {
-  initialState,
   persistState,
   reducer,
   restoreState,

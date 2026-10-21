@@ -111,7 +111,7 @@ export function fromDateTimeLocalInput(value: string): number {
   if (!date || !timePartRaw) return Number.NaN;
   const timePart = timePartRaw.replace(/\.\d+$/, "");
   const [year, month, day] = date.split("-").map(Number);
-  const [hour, minute, second = "0"] = timePart.split(":").map(Number);
+  const [hour, minute, second = 0] = timePart.split(":").map(Number);
   const ms = Date.UTC(year, month - 1, day, hour, minute, second);
   return ms - getTimeZoneOffsetMinutesAt(ms) * 60000;
 }
