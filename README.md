@@ -1,6 +1,6 @@
 # ThermalPet — Monitoramento térmico para aplicações veterinárias
 
-O ThermalPet foi apresentado na **FECEG 2026** como proposta de acompanhamento térmico durante a recuperação anestésica de animais. Este repositório reúne o painel demonstrativo em React e TypeScript. A interface permite comparar dois pontos de uma manta com aferições corporais registradas manualmente e consultar o histórico da sessão.
+O ThermalPet foi apresentado na **FECEG 2026** como proposta de acompanhamento térmico durante a recuperação anestésica de animais. Neste repositório, apresento o painel demonstrativo em React e TypeScript. A interface permite comparar dois pontos de uma manta com aferições corporais registradas manualmente e consultar o histórico da sessão.
 
 [Abrir a demonstração](https://thermalpet.vercel.app/) · [Consultar a ficha da Sol](https://thermalpet.vercel.app/#pacientes/sol)
 
@@ -14,7 +14,7 @@ O ThermalPet foi apresentado na **FECEG 2026** como proposta de acompanhamento t
 4. Adicione uma observação e uma orientação. A ficha exibe as duas orientações mais recentes. Consulte os registros anteriores no histórico.
 5. Em **Mantas**, abra **MANTA-001** e selecione cada sensor NTC no desenho. Expanda **Detalhes técnicos** para consultar a proposta de hardware.
 
-A interface apresenta uma paciente e uma manta. A fotografia de Sol é real e foi fornecida pelo autor. O atendimento e as medições pertencem ao cenário fictício. Use somente dados de teste.
+A interface apresenta uma paciente e uma manta. Usei uma fotografia real de Sol. O atendimento e as medições pertencem ao cenário fictício. Use somente dados de teste.
 
 ## Como o painel organiza as leituras
 
