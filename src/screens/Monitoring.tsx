@@ -23,7 +23,7 @@ export function Monitoring() {
       <div className="page-heading">
         <div>
           <h1>Monitoramento térmico</h1>
-          <p>Sol · MANTA-001 · {patient.stage}</p>
+          <p>Mel · MANTA-001 · {patient.stage}</p>
         </div>
         <Controls />
       </div>

@@ -59,8 +59,20 @@ describe("persistência local e integridade", () => {
 
     const state = reducer(initialState(now), { type: "select", patientId: "PAC-001" });
     persistState(state);
-    clearPersistedState();
+    localStorage.setItem("other", "ok");
+    expect(clearPersistedState()).toBe(true);
+    expect(localStorage.getItem("other")).toBe("ok");
     expect(restoreState()).toEqual(initialState(Date.now()));
+  });
+
+  it("substitui identificações antigas ao recuperar a demonstração", () => {
+    const state = initialState(now);
+    state.events[0].detail = "Paciente anterior";
+    state.events[0].author = "Perfil anterior";
+    state.body[0].author = "Perfil anterior";
+    state.guidances[0].author = "Perfil anterior";
+    persistState(state);
+    expect(restoreState(now)).toEqual(initialState(now));
   });
 
   it("mantém as orientações recentes e remove a duplicação do arquivo expandido", () => {
@@ -72,7 +84,7 @@ describe("persistência local e integridade", () => {
 });
 
 describe("sessão e cadências independentes", () => {
-  it("inicia sem seleção, com Sol e três registros periódicos em t=0, 5 e 10 minutos", () => {
+  it("inicia sem seleção, com Mel e três registros periódicos em t=0, 5 e 10 minutos", () => {
     const s = initialState(now);
     expect(s.selectedPatientId).toBeNull();
     expect(patient.id).toBe("PAC-001");
@@ -223,7 +235,7 @@ it("acrescenta orientações independentes e preserva autor, horário e eventos"
     "Primeira orientação",
     "Segunda orientação",
   ]);
-  expect(s.guidances.at(-1)?.author).toBe("Dr. Bretas");
+  expect(s.guidances.at(-1)?.author).toBe(patient.responsible);
   expect(s.guidances.at(-1)?.time).toBe(now + 5000);
   expect(new Set(s.guidances.map((g) => g.id)).size).toBe(3);
   expect(s.events.at(-1)?.title).toBe("Orientação de continuidade");
@@ -241,11 +253,11 @@ it("registra categoria de observação sem alterar sensores ou aferições", () 
     b = reducer(a, {
       type: "note",
       text: "Registro de passagem",
-      author: "Dr. Bretas",
+      author: patient.responsible,
       category: "Passagem de responsabilidade",
     });
   expect(b.events.at(-1)?.title).toBe("Passagem de responsabilidade");
-  expect(b.events.at(-1)?.author).toBe("Dr. Bretas");
+  expect(b.events.at(-1)?.author).toBe(patient.responsible);
   expect(b.samples).toBe(a.samples);
   expect(b.body).toBe(a.body);
 });
@@ -287,7 +299,7 @@ describe("auditoria integral de integridade", () => {
       expect(parseBody(value, t, patient.responsible, s.start, now)).not.toBeNull();
     expect(parseBody("20", t, patient.responsible, s.start, now)).toBeNull();
     expect(parseBody("45", t, patient.responsible, s.start, now)).toBeNull();
-    expect(s.body.every(b => b.author === "Dr. Bretas")).toBe(true);
-    expect(s.guidances.every(g => g.author === "Dr. Bretas")).toBe(true);
+    expect(s.body.every(b => b.author === patient.responsible)).toBe(true);
+    expect(s.guidances.every(g => g.author === patient.responsible)).toBe(true);
   });
 });

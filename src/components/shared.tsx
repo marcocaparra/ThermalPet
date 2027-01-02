@@ -16,7 +16,7 @@ export function Portrait({ large = false }: { large?: boolean }) {
     <div className={`portrait ${large ? "large" : ""}`}>
       <img
         src="/patients/sol.png"
-        alt="Sol, golden retriever com coleira laranja"
+        alt="Mel, golden retriever com coleira laranja"
         width={large ? 100 : 56}
         height={large ? 100 : 56}
       />
@@ -65,7 +65,7 @@ export function Identity() {
       <div>
         <div className="eyebrow">PAC-001</div>
         <h2>
-          Sol <span className="sex">♀</span>
+          Mel <span className="sex">♀</span>
         </h2>
         <p>
           Canina <span className="dot">·</span> Golden retriever

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Activity,
+  Trash2,
   ChevronLeft,
   ChevronRight,
   Dog,
@@ -9,6 +10,7 @@ import {
   Layers,
   BookOpen,
 } from "lucide-react";
+import { clearPersistedState } from "./domain";
 import { SessionProvider } from "./store";
 import { useSession } from "./session-context";
 import { Overview } from "./screens/Overview";
@@ -130,16 +132,30 @@ function Shell() {
           ))}
         </nav>
         <div className="sidebar-bottom">
+          <button
+            type="button"
+            className="clear-local"
+            aria-label="Limpar dados locais"
+            title="Limpar dados locais"
+            onClick={() => {
+              if (!window.confirm("Apagar registros, busca e seleção deste navegador e iniciar uma nova demonstração?")) return;
+              if (clearPersistedState()) window.location.reload();
+              else window.alert("Não foi possível limpar os dados. Verifique as permissões do navegador.");
+            }}
+          >
+            <Trash2 size={16} />
+            <span className="nav-text">Limpar dados locais</span>
+          </button>
           <div className="user">
             <span className="user-avatar">
               <UserRound size={20} />
             </span>
             <div className="user-text">
-              <strong>Marco Caparra</strong>
-              <span>Admin</span>
+              <strong>Demonstração</strong>
+              <span>Dados fictícios</span>
             </div>
             <span className="user-tooltip">
-              Marco Caparra · Admin
+              Demonstração · Dados fictícios
             </span>
           </div>
         </div>
@@ -153,7 +169,7 @@ function Shell() {
               <>
                 <ChevronRight size={14} />
                 <strong>
-                  {page.startsWith("pacientes") ? "Sol" : "MANTA-001"}
+                  {page.startsWith("pacientes") ? "Mel" : "MANTA-001"}
                 </strong>
               </>
             )}
@@ -167,7 +183,7 @@ function Shell() {
               }
             >
               {state.selectedPatientId
-                ? "Paciente selecionada: Sol"
+                ? "Paciente selecionada: Mel"
                 : "Nenhum paciente selecionado"}
             </span>
             <LocalClock />

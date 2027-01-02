@@ -24,7 +24,7 @@ export function PatientTable({ selectable = false }: { selectable?: boolean }) {
     toast.notify(
       selected
         ? "Seleção de paciente removida"
-        : "Sol selecionada para acompanhamento",
+        : "Mel selecionada para acompanhamento",
     );
   }
   return (
@@ -77,11 +77,11 @@ export function PatientTable({ selectable = false }: { selectable?: boolean }) {
                   <button
                     className="patient-cell"
                     onClick={() => go("pacientes/sol")}
-                    aria-label="Ver ficha de Sol"
+                    aria-label="Ver ficha de Mel"
                   >
                     <Portrait />
                     <span>
-                      <strong>Sol</strong>
+                      <strong>Mel</strong>
                       <small>PAC-001 · Fêmea</small>
                     </span>
                   </button>
@@ -147,7 +147,7 @@ export function PatientTable({ selectable = false }: { selectable?: boolean }) {
       </div>
       {selectable && state.selectedPatientId && (
         <div className="selection-shortcuts">
-          <span>Sol selecionada para acompanhamento</span>
+          <span>Mel selecionada para acompanhamento</span>
           <button className="text-button" onClick={() => go("monitoramento")}>
             Abrir monitoramento <ArrowRight size={15} />
           </button>

@@ -170,6 +170,20 @@ nav a.active {
   display: block;
   animation: popover-in 160ms var(--ease);
 }
+.clear-local {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  margin-bottom: 8px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.clear-local:hover {
+  color: #bd4100;
+}
 .sidebar-bottom {
   margin-top: auto;
 }

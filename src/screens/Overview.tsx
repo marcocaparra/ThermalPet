@@ -22,7 +22,7 @@ export function Overview() {
           <h1>Visão geral</h1>
           <p>
             {state.selectedPatientId
-              ? "Acompanhamento da Sol e informações da sessão."
+              ? "Acompanhamento da Mel e informações da sessão."
               : "Acesso aos pacientes e às atividades de acompanhamento."}
           </p>
         </div>

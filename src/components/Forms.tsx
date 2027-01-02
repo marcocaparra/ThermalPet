@@ -224,6 +224,7 @@ export function RecordForm({
           : `Horário simulado da sessão: ${time(state.now)}`}
       </p>
       <form onSubmit={submit} noValidate>
+        <p>Use apenas dados fictícios. Os registros ficam salvos neste navegador.</p>
         {isBody ? (
           <>
             <label>

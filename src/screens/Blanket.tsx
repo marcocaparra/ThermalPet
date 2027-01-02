@@ -24,7 +24,7 @@ export function Blankets() {
         </div>
         <div className="equipment-identity">
           <h2>MANTA-001</h2>
-          <p>2 pontos NTC · Associada à Sol</p>
+          <p>2 pontos NTC · Associada à Mel</p>
           <span className="micro">Última leitura: {time(last.time)}</span>
         </div>
         <div className="equipment-readings">
@@ -67,7 +67,7 @@ export function Blanket() {
           <h1>MANTA-001</h1>
           <p>Representação conceitual e pontos de medição.</p>
         </div>
-        <Tag>Sessão associada à Sol</Tag>
+        <Tag>Sessão associada à Mel</Tag>
       </div>
       <Panel className="work-panel">
         <div className="blanket-grid">
@@ -133,7 +133,7 @@ export function Blanket() {
             <dl className="details">
               {[
                 ["Identificação", "MANTA-001"],
-                ["Paciente associada", "Sol · Golden retriever"],
+                ["Paciente associada", "Mel · Golden retriever"],
                 [
                   "Estado do cenário",
                   state.running
@@ -168,7 +168,7 @@ export function Blanket() {
               </p>
               <p className="concept-note">
                 Dimensão conceitual de aproximadamente 40 × 60 cm, pensada para
-                gatos e cães pequenos; adequação ao porte de Sol não validada.
+                gatos e cães pequenos; adequação ao porte de Mel não validada.
               </p>
             </details>
           </section>

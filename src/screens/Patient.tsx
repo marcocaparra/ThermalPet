@@ -28,7 +28,7 @@ export function Patient() {
           <Portrait large />
           <div>
             <div className="name-line">
-              <h2>Sol</h2>
+              <h2>Mel</h2>
               <span className="small-pill">PAC-001</span>
             </div>
             <p>

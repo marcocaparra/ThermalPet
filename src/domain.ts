@@ -1,7 +1,7 @@
 export const patient = {
   id: "PAC-001",
   recordId: "PAC-001",
-  name: "Sol",
+  name: "Mel",
   species: "Canina",
   breed: "Golden retriever",
   sex: "Fêmea",
@@ -10,10 +10,11 @@ export const patient = {
   procedure: "Castração programada",
   stage: "Recuperação anestésica",
   blanketId: "MANTA-001",
-  responsible: "Dr. Bretas",
+  responsible: "Equipe demo",
   observation:
     "Acompanhamento registrado pela equipe; próxima aferição corporal conforme protocolo definido pelo responsável.",
 } as const;
+const sessionLabel = `${patient.name} · MANTA-001`;
 export const storageKey = "thermalpet-demo-v1";
 export type Sample = { time: number; s1: number; s2: number };
 export type SessionEvent = {
@@ -188,7 +189,7 @@ export function initialState(now = Date.now()): State {
         time: start,
         origin: "cenario",
         title: "Sessão iniciada",
-        detail: "Sol · MANTA-001",
+        detail: sessionLabel,
         author: patient.responsible,
       },
       periodicEvent(start, 0),
@@ -398,16 +399,23 @@ function normalizeStateSnapshot(value: unknown, fallbackNow = Date.now()): State
       ? state.body
           .filter((reading): reading is BodyReading => !!reading && typeof reading === "object" && typeof (reading as BodyReading).time === "number" && typeof (reading as BodyReading).value === "number" && typeof (reading as BodyReading).author === "string" && typeof (reading as BodyReading).instrument === "string")
           .slice(-200)
+          .map(record => ({ ...record, author: patient.responsible }))
       : initialState(fallbackNow).body,
     events: Array.isArray(state.events)
       ? state.events
           .filter((event): event is SessionEvent => !!event && typeof event === "object" && typeof (event as SessionEvent).id === "string" && typeof (event as SessionEvent).time === "number" && typeof (event as SessionEvent).title === "string" && typeof (event as SessionEvent).detail === "string")
           .slice(-1000)
+          .map(event => ({
+            ...event,
+            author: event.author ? patient.responsible : undefined,
+            detail: event.id === "start" ? sessionLabel : event.detail,
+          }))
       : initialState(fallbackNow).events,
     guidances: Array.isArray(state.guidances)
       ? state.guidances
           .filter((guidance): guidance is Guidance => !!guidance && typeof guidance === "object" && typeof (guidance as Guidance).id === "string" && typeof (guidance as Guidance).time === "number" && typeof (guidance as Guidance).text === "string" && typeof (guidance as Guidance).author === "string")
           .slice(-200)
+          .map(record => ({ ...record, author: patient.responsible }))
       : initialState(fallbackNow).guidances,
   };
 }
@@ -428,11 +436,12 @@ export function persistState(state: State): void {
     // Ignore storage failures and keep the current session in memory.
   }
 }
-export function clearPersistedState(): void {
+export function clearPersistedState(): boolean {
   try {
-    globalThis.localStorage?.removeItem(storageKey);
+    globalThis.localStorage.removeItem(storageKey);
+    return true;
   } catch {
-    // Ignore storage failures and keep the current session in memory.
+    return false;
   }
 }
 

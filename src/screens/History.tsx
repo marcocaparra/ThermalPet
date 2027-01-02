@@ -20,7 +20,7 @@ export function History() {
         <div>
           <h1>Histórico</h1>
           <p>
-            Sol · MANTA-001 · início às {time(state.start)} de{" "}
+            Mel · MANTA-001 · início às {time(state.start)} de{" "}
             {date(state.start)}
           </p>
         </div>
